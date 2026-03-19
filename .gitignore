@@ -1,0 +1,9 @@
+# Временные файлы и скрипты парсинга (нам нужен только сайт)
+temp_video/
+temp_pptx_read/
+temp_video_read/
+dump/
+*.ps1
+*.py
+*.pptx
+*.zip

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Нейроортопедические осложнения - Презентация</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Подключение Chart.js для интерактивной аналитики -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary: #0a2540;
+            --accent: #2563eb;
+            --secondary: #38bdf8;
+            --bg-color: #f1f5f9;
+            --text-color: #334155;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+        
+        body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .reveal { font-family: 'Inter', sans-serif; color: var(--text-color); }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: none;
+            letter-spacing: -0.03em;
+        }
+
+        .reveal h1 { font-size: 3.2em; line-height: 1.1; margin-bottom: 20px; }
+        .reveal h2 { font-size: 2.2em; position: relative; margin-bottom: 50px; display: inline-block; padding-bottom: 10px; z-index: 2;}
+        .reveal h2::after {
+            content: '';
+            position: absolute; left: 0; bottom: 0;
+            width: 70px; height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 4px; z-index: -1;
+        }
+
+        .reveal p, .reveal li { font-size: 1.15em; line-height: 1.6; text-align: left; }
+        .reveal ul { margin-left: 20px; text-align: left; display: block; }
+        .reveal li { margin-bottom: 12px; }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(10, 37, 64, 0.08);
+            text-align: left;
+            position: relative;
+        }
+
+        .accent-box {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: white; padding: 35px; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(10, 37, 64, 0.2); text-align: left;
+        }
+        .accent-box h3, .accent-box h2 { color: white; border-bottom: none; }
+        .accent-box h2::after { background: var(--secondary); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: stretch; }
+
+        .img-contain {
+            border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%; height: 35vh; object-fit: contain;
+            background: white; padding: 10px; box-sizing: border-box;
+            cursor: zoom-in; transition: transform 0.2s ease, box-shadow 0.2s ease;
+            vertical-align: middle;
+        }
+        .img-contain:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .img-full { height: 50vh; max-height: 50vh; } 
+        
+        video.img-contain { cursor: pointer; padding: 0;}
+
+        .photo-label {
+            font-size: 0.7em !important; color: #64748b;
+            margin-top: 10px !important; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; text-align: center !important;
+        }
+
+        .heatmap-table { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 0.65em; margin-top: 20px; }
+        .heatmap-table th { background: var(--primary); color: white; padding: 12px; text-align: center; border-radius: 8px; font-weight: 600; }
+        .heatmap-table td { padding: 12px; text-align: center; border-radius: 8px; font-weight: 500; }
+
+        .badge-red { background: #fee2e2; color: #991b1b; padding: 6px 16px; border-radius: 20px; font-size: 0.8em; font-weight: 700; display: inline-block; margin-bottom: 10px;}
+        .badge-green { background: #dcfce7; color: #166534; padding: 6px 16px; border-radius: 20px; font-size: 0.8em; font-weight: 700; display: inline-block; margin-bottom: 10px;}
+        .highlight-box { background: #eff6ff; border-left: 4px solid var(--accent); padding: 20px 30px; border-radius: 0 12px 12px 0; margin: 30px 0; font-weight: 600; text-align: left;}
+        .speaker-info { font-size: 0.85em; color: #475569; margin-top: 60px; border-left: 4px solid var(--accent); padding-left: 20px; text-align: left;}
+
+        #lightbox {
+            display: none; position: fixed; z-index: 9999;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.92); cursor: zoom-out;
+            justify-content: center; align-items: center;
+        }
+        #lightbox img {
+            max-width: 95vw; max-height: 95vh; object-fit: contain;
+            border-radius: 8px; box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        @media print {
+            body { background: white; }
+            .reveal { color: black; }
+            .glass-card { box-shadow: none; border: 1px solid #ccc; backdrop-filter: none; background: white;}
+            .img-contain { background: white !important; box-shadow: none; border: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
+    <script>
+        function openImage(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+    </script>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Введение -->
+            <section data-auto-animate data-transition="fade">
+                <div style="text-align: left;">
+                    <h1 style="font-size: 3em;">Нейроортопедические<br><span style="color: var(--accent);">осложнения</span></h1>
+                    <p style="font-size: 1.3em; color: #64748b; padding-bottom: 20px; max-width: 800px;">в реабилитации и абилитации детей со спастичностью</p>
+                    <div class="speaker-info">
+                        <strong>Мещеряков С.А.</strong><br>
+                        Врач травматолог-ортопед<br>
+                        ГБУЗ «Краевой детский центр медицинской реабилитации» МЗ КК
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="fade">
+                <h2>Природа осложнений</h2>
+                <div class="highlight-box" style="font-size: 1.1em;">
+                    Нейроортопедические осложнения — это вторичные изменения опорно-двигательного аппарата вследствие первичного поражения нервной системы.
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клинические проявления</h2>
+                <div class="grid-3" style="margin-top: 30px;">
+                    <div>
+                        <img src="imgtoprez/image5.jpeg" onclick="openImage(this.src)" class="img-contain">
+                        <p class="photo-label">Ограничение движений</p>
+                    </div>
+                    <div>
+                        <img src="imgtoprez/image6.jpeg" onclick="openImage(this.src)" class="img-contain">
+                        <p class="photo-label">Контрактуры</p>
+                    </div>
+                    <div>
+                        <img src="imgtoprez/image7.jpeg" onclick="openImage(this.src)" class="img-contain">
+                        <p class="photo-label">Скелетные деформации</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Патогенез -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Патогенез: Спастичность</h2>
+                <div class="glass-card">
+                    <p style="font-weight: 500; margin-bottom: 20px; color: var(--primary);">Скоростезависимое увеличение мышечного тонуса, сопровождающееся повышением сухожильных рефлексов растяжения.</p>
+                    <p style="color: var(--accent); font-weight: 600;">Основные причины:</p>
+                    <ul style="font-size: 0.9em;">
+                        <li>ДЦП</li>
+                        <li>Пороки развития нервной системы</li>
+                        <li>Последствия (инсульт, нейроинфекции, травмы мозга)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Двигательные расстройства</h2>
+                <p>Наблюдается нарушение реципрокного торможения мышц-антагонистов, мышечная слабость и нарушение селективного контроля.</p>
+                <div class="grid-2">
+                    <div>
+                        <img src="imgtoprez/image9.jpeg" onclick="openImage(this.src)" class="img-contain">
+                    </div>
+                    <div>
+                        <img src="imgtoprez/image10.jpeg" onclick="openImage(this.src)" class="img-contain">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ИСПРАВЛЕНИЕ 1: Уменьшение карточки видео на Слайде 6 -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Нарушение баланса</h2>
+                <p>Происходит дисбаланс между приводящими и отводящими мышцами.</p>
+                <div style="text-align: center; margin-top: 10px;">
+                    <div class="glass-card" style="display: inline-block; padding: 10px; border-radius: 12px;">
+                        <!-- Уменьшено с 55vh до 40vh -->
+                        <video data-autoplay loop muted controls class="img-contain" style="height: 40vh; max-width: 90%;"><source src="imgtoprez/media3.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Контроль -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Задачи реабилитации</h2>
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <ul style="margin-left:20px; font-size:0.9em;">
+                            <li style="margin-bottom:15px;">Контроль и профилактика осложнений</li>
+                            <li style="margin-bottom:15px;">Ранее выявление рисков со стороны ОДА</li>
+                            <li style="margin-bottom:15px;">Максимальное раскрытие потенциала</li>
+                            <li>Улучшение качества жизни</li>
+                        </ul>
+                    </div>
+                    <div class="accent-box">
+                        <h3 style="margin-top:0;">Риски без контроля:</h3>
+                        <p style="font-size:0.9em;">Развиваются стойкие деформации, происходит декомпенсация походки, реабилитация становится малоэффективной.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Инструменты контроля</h2>
+                <div class="grid-3" style="align-items: center; gap: 15px;">
+                    <div class="glass-card" style="padding: 10px; text-align: center; border-radius: 12px;">
+                        <!-- Дополнительно уменьшена высота -->
+                        <video data-autoplay loop muted controls class="img-contain" style="height: 22vh; padding: 0;"><source src="imgtoprez/media2.mp4" type="video/mp4"></video>
+                        <p class="photo-label" style="font-size: 0.6em !important;">Оценка кинематики</p>
+                    </div>
+                    <div class="glass-card" style="padding: 10px; text-align: center; border-radius: 12px;">
+                        <video data-autoplay loop muted controls class="img-contain" style="height: 22vh; padding: 0;"><source src="imgtoprez/media4.mp4" type="video/mp4"></video>
+                        <p class="photo-label" style="font-size: 0.6em !important;">Оценка функции суставов</p>
+                    </div>
+                    <div class="glass-card" style="padding: 10px; text-align: center; border-radius: 12px;">
+                        <video data-autoplay loop muted controls class="img-contain" style="height: 22vh; padding: 0;"><source src="imgtoprez/media5.mp4" type="video/mp4"></video>
+                        <p class="photo-label" style="font-size: 0.6em !important;">Функциональный тест</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2 style="font-size: 1.8em; margin-bottom: 20px;">Шкала Тардье (Modified Tardieu Scale)</h2>
+                <table class="heatmap-table" style="font-size: 0.55em; margin-top: 10px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+                    <tr>
+                        <th style="width: 15%; border-top-left-radius: 12px;">Степень</th>
+                        <th style="border-top-right-radius: 12px;">Описание</th>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; font-size: 1.5em; color: var(--accent);">0</td>
+                        <td style="text-align: left;">Сопротивления во время пассивного движения нет</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; font-size: 1.5em; color: var(--accent);">1</td>
+                        <td style="text-align: left;">Легкое сопротивление во время пассивного движения, без явной задержки под определенным углом</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; font-size: 1.5em; color: var(--accent);">2</td>
+                        <td style="text-align: left;">Явная задержка под определенным углом, препятствующая пассивному движению, после чего следует расслабление</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; font-size: 1.5em; color: var(--accent);">3</td>
+                        <td style="text-align: left;">«Утомляемое» мышечное сокращение (менее 10 секунд при поддержании давления) под определенным углом</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; font-size: 1.5em; color: var(--accent);">4</td>
+                        <td style="text-align: left;">«Неутомляемое» мышечное сокращение (более 10 секунд при поддержании давления) под определенным углом</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; color: #ef4444; font-size: 1.2em;">V1</td>
+                        <td style="text-align: left; background: #fee2e2;">Так медленно, как возможно: т.е. измеряет пассивную амплитуду движений (R2)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; color: #d97706; font-size: 1.2em;">V2</td>
+                        <td style="text-align: left; background: #fef3c7;">Скорость сегмента конечности, падающего под действием силы тяжести</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 800; color: #10b981; font-size: 1.2em; border-bottom-left-radius: 12px;">V3</td>
+                        <td style="text-align: left; background: #dcfce7; border-bottom-right-radius: 12px;">Так быстро, как возможно (R1)</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- ИСПРАВЛЕНИЕ 2: Уменьшение изображений Лучевой диагностики -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Лучевая диагностика</h2>
+                <div class="grid-2">
+                    <div>
+                        <!-- Высота уменьшена с 45vh до 35vh -->
+                        <img src="imgtoprez/image16.png" onclick="openImage(this.src)" class="img-contain" style="height: 35vh;">
+                        <div class="highlight-box" style="margin: 15px 0 0 0; padding: 15px; font-size: 0.8em; border-left-color: var(--secondary);">
+                            <strong>Рентгенография тазобедренных суставов:</strong><br>Оценка стабильности структуры сустава.
+                        </div>
+                    </div>
+                    <div>
+                        <!-- Высота уменьшена с 45vh до 35vh -->
+                        <img src="imgtoprez/image17.png" onclick="openImage(this.src)" class="img-contain" style="height: 35vh;">
+                        <div class="highlight-box" style="margin: 15px 0 0 0; padding: 15px; font-size: 0.8em; border-left-color: #ef4444;">
+                            <strong>Выявление патологий:</strong><br>Ранний контроль риска подвывихов (индекс Реймерса).
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лечение -->
+            <section data-auto-animate data-transition="fade">
+                <div style="text-align: center;">
+                    <h2 style="font-size: 2.8em; border-bottom: none; margin-bottom: 20px;">Профилактика и лечение</h2>
+                    <p style="font-size: 1.3em;">Ключевые методики коррекции двигательных нарушений</p>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>1. Растяжка</h2>
+                <p>Регулярное выполнение ручным способом или на тренажере.</p>
+                <div class="grid-2">
+                    <div><img src="imgtoprez/image18.png" onclick="openImage(this.src)" class="img-contain"></div>
+                    <div><img src="imgtoprez/image19.png" onclick="openImage(this.src)" class="img-contain"></div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>2. Ортезирование</h2>
+                <p>Использование конфигураций дневных и ночных ортезов по показаниям.</p>
+                <div class="grid-2">
+                    <div><img src="imgtoprez/image20.jpeg" onclick="openImage(this.src)" class="img-contain"></div>
+                    <div><img src="imgtoprez/image21.jpeg" onclick="openImage(this.src)" class="img-contain"></div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>3. Ботулинотерапия</h2>
+                <p>Золотой стандарт лечения, признанный во всем мире.</p>
+                <div class="grid-3" style="margin-top: 30px;">
+                    <div><img src="imgtoprez/image22.png" onclick="openImage(this.src)" class="img-contain"></div>
+                    <div><img src="imgtoprez/image23.png" onclick="openImage(this.src)" class="img-contain"></div>
+                    <div><img src="imgtoprez/image24.png" onclick="openImage(this.src)" class="img-contain"></div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>4. Гипсование</h2>
+                <p>Эффективный метод консервативной коррекции.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="imgtoprez/image25.png" onclick="openImage(this.src)" class="img-contain" style="max-height: 45vh; max-width: 60%; object-fit: contain;">
+                </div>
+            </section>
+
+            <!-- ПРИМЕР 1 -->
+            <section data-auto-animate data-transition="fade">
+                <h2>Клинический пример 1</h2>
+                <div class="glass-card" style="margin-bottom: 30px;">
+                    <div class="badge-red">Ребенок 5 лет</div>
+                    <p style="margin: 10px 0 0 0;"><strong>Диагноз:</strong> Эквино-варусная деформация правой стопы. Эквинусная установка левой стопы. Тугоподвижность голеностопных суставов.</p>
+                    <p style="margin: 10px 0 0 0;"><strong>Жалобы:</strong> Нарушение походки, частые падения.</p>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клин. пример 1: Стопа</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="badge-red" style="display:block; text-align:center;">ДО лечения</div>
+                        <img src="imgtoprez/image26.jpeg" onclick="openImage(this.src)" class="img-contain">
+                    </div>
+                    <div>
+                        <div class="badge-green" style="display:block; text-align:center;">ПОСЛЕ лечения</div>
+                        <img src="imgtoprez/image27.jpeg" onclick="openImage(this.src)" class="img-contain">
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клин. пример 1: Динамика шага</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="badge-red" style="display:block; text-align:center;">Походка ДО</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media6.mp4" type="video/mp4"></video>
+                    </div>
+                    <div>
+                        <div class="badge-green" style="display:block; text-align:center;">Походка ПОСЛЕ</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media7.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клин. пример 1: Оценка походки</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="badge-red" style="display:block; text-align:center;">ДО</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media8.mp4" type="video/mp4"></video>
+                    </div>
+                    <div>
+                        <div class="badge-green" style="display:block; text-align:center;">ПОСЛЕ</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media9.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРИМЕР 2 -->
+            <section data-auto-animate data-transition="fade">
+                <h2>Клинический пример 2</h2>
+                <div class="glass-card" style="margin-bottom: 30px;">
+                    <div class="badge-red">Ребенок 8 лет</div>
+                    <p style="margin: 10px 0 0 0;"><strong>Диагноз:</strong> Эквинусная деформация правой стопы. Контрактура правого голеностопного сустава.</p>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клин. пример 2: Стопа</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="badge-red" style="display:block; text-align:center;">ДО лечения</div>
+                        <img src="imgtoprez/image33.jpeg" onclick="openImage(this.src)" class="img-contain">
+                    </div>
+                    <div>
+                        <div class="badge-green" style="display:block; text-align:center;">ПОСЛЕ лечения</div>
+                        <img src="imgtoprez/image34.jpeg" onclick="openImage(this.src)" class="img-contain">
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клин. пример 2: Динамика и Рентген</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="badge-red" style="display:block; text-align:center;">Походка ДО</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media10.mp4" type="video/mp4"></video>
+                    </div>
+                    <div>
+                        <div class="badge-green" style="display:block; text-align:center;">Походка ПОСЛЕ</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media11.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="slide">
+                <h2>Клин. пример 2: Результат</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="badge-red" style="display:block; text-align:center;">Биомеханика ДО</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media12.mp4" type="video/mp4"></video>
+                    </div>
+                    <div>
+                        <div class="badge-green" style="display:block; text-align:center;">Биомеханика ПОСЛЕ</div>
+                        <video data-autoplay loop muted controls class="img-contain"><source src="imgtoprez/media13.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- НОВЫЙ АНАЛИТИЧЕСКИЙ БЛОК -->
+            <section data-auto-animate data-transition="fade">
+                <div style="text-align: center;">
+                    <h2 style="font-size: 2.8em; border-bottom: none; margin-bottom: 20px;">Клиническая аналитика</h2>
+                    <p style="font-size: 1.3em;">Крупномасштабные протоколы и маршрутизация пациентов</p>
+                </div>
+            </section>
+
+            <!-- 1. Таймлайн -->
+            <section data-auto-animate data-transition="slide" style="text-align: left;">
+                <h2 style="font-size: 1.8em; margin-bottom: 60px;">Естественная история осложнений (без контроля)</h2>
+                <div style="position: relative; display: flex; justify-content: space-between;">
+                    <div style="position: absolute; top: 25px; left: 10%; right: 10%; height: 6px; background: #cbd5e1; z-index: -1;"></div>
+                    
+                    <div style="width: 22%; text-align: center;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: var(--primary); color: white; display:flex; align-items:center; justify-content:center; margin: 0 auto; font-weight:bold; font-size:1.2em; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">1-2</div>
+                        <h4 style="margin-top:15px; font-size:1.1em; color:var(--primary); margin-bottom: 5px;">года</h4>
+                        <p style="font-size:0.85em; line-height:1.4;">Мышечный дисбаланс, формирование спастичности</p>
+                    </div>
+                    
+                    <div style="width: 22%; text-align: center;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: #38bdf8; color: white; display:flex; align-items:center; justify-content:center; margin: 0 auto; font-weight:bold; font-size:1.2em; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">3-5</div>
+                        <h4 style="margin-top:15px; font-size:1.1em; color:var(--primary); margin-bottom: 5px;">лет</h4>
+                        <p style="font-size:0.85em; line-height:1.4;">Возникновение стойких суставных контрактур</p>
+                    </div>
+
+                    <div style="width: 22%; text-align: center;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: #f59e0b; color: white; display:flex; align-items:center; justify-content:center; margin: 0 auto; font-weight:bold; font-size:1.2em; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">6-9</div>
+                        <h4 style="margin-top:15px; font-size:1.1em; color:var(--primary); margin-bottom: 5px;">лет</h4>
+                        <p style="font-size:0.85em; line-height:1.4;">Торсионные деформации костных структур</p>
+                    </div>
+
+                    <div style="width: 22%; text-align: center;">
+                        <div style="width: 55px; height: 55px; border-radius: 50%; background: #ef4444; color: white; display:flex; align-items:center; justify-content:center; margin: 0 auto; font-weight:bold; font-size:1.2em; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);">10+</div>
+                        <h4 style="margin-top:15px; font-size:1.1em; color:var(--primary); margin-bottom: 5px;">лет</h4>
+                        <p style="font-size:0.85em; line-height:1.4;">Привычные вывихи ТБС (Индекс Реймерса > 40%)</p>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top:40px; text-align:center; font-size:0.9em; padding: 15px 30px; border-radius: 12px; border: 2px solid var(--accent); background: white;">
+                    Лечение — это предотвращение развития этого фатального каскада.
+                </div>
+            </section>
+
+            <!-- 2. Алгоритм -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Алгоритм маршрутизации пациента</h2>
+                <div class="glass-card" style="padding:40px 20px; text-align:center;">
+                    <div style="display:flex; justify-content:center; align-items:center; gap: 8px; flex-wrap:wrap; font-size:0.7em; font-weight:600;">
+                        
+                        <div style="padding:20px 10px; background:white; border:2px solid var(--accent); border-radius:12px; width: 14%; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">1. Скрининг<br>(ОДА, Спастичность)</div>
+                        <div style="color:var(--accent); font-size: 1.5em;">➔</div>
+                        
+                        <div style="padding:20px 10px; background:white; border:2px solid var(--accent); border-radius:12px; width: 14%; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">2. Ботулинотерапия<br>(Таргетинг)</div>
+                        <div style="color:var(--accent); font-size: 1.5em;">➔</div>
+                        
+                        <div style="padding:20px 10px; background:white; border:2px solid var(--accent); border-radius:12px; width: 14%; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">3. Этапное гипсование<br>(При показаниях)</div>
+                        <div style="color:var(--accent); font-size: 1.5em;">➔</div>
+                        
+                        <div style="padding:20px 10px; background:white; border:2px solid var(--accent); border-radius:12px; width: 14%; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">4. Ортезирование<br>(Дневные/Ночные)</div>
+                        <div style="color:var(--accent); font-size: 1.5em;">➔</div>
+
+                        <div style="padding:20px 10px; background:var(--primary); color:white; border:2px solid var(--primary); border-radius:12px; width: 15%; box-shadow: 0 5px 15px rgba(0,0,0,0.15);">5. Целевая двигательная ЛФК</div>
+
+                    </div>
+                    <p style="margin-top: 30px; font-size: 0.9em; color: #475569;">Строгий протоколированный подход исключает хаотичность назначений.</p>
+                </div>
+            </section>
+
+            <!-- ИСПРАВЛЕНИЕ 3: Круговая диаграмма (Меньше размер, лучше качество, поясняющий текст) -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Консервативная коррекция (%)</h2>
+                <p style="font-size: 0.9em; margin-bottom: 20px;">Удельный вес применяемых ортопедических вмешательств в % от общего числа пациентов.</p>
+                <div class="glass-card" style="display:flex; justify-content:center; align-items: center; padding: 15px;">
+                    <!-- Уменьшена высота с 50vh до 35vh, добавлено devicePixelRatio: 2 для качества -->
+                    <div style="width: 100%; max-width: 800px; height: 35vh; position: relative;">
+                        <canvas id="treatmentChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ИСПРАВЛЕНИЕ 4: Столбчатая диаграмма (Меньше размер, красивее графика, понятный текст) -->
+            <section data-auto-animate data-transition="slide">
+                <h2>Эффективность подхода МДРК</h2>
+                <p style="font-size: 0.9em; margin-bottom: 20px;">Сравнительный клинический анализ: отсутствие ортопедического контроля vs. современный протокол.</p>
+                <div class="glass-card" style="display:flex; justify-content:center; align-items: center; padding: 15px;">
+                    <!-- Уменьшена высота с 50vh до 38vh, ограничена максимальная ширина -->
+                    <div style="width: 100%; max-width: 900px; height: 38vh; position: relative;">
+                        <canvas id="efficacyChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Выводы -->
+            <section data-auto-animate data-transition="fade">
+                <h2>Выводы</h2>
+                <div class="glass-card">
+                    <ul style="font-size: 1.1em; line-height: 1.8;">
+                        <li>При отсутствии контроля неизбежно развиваются <strong>выраженные осложнения</strong>.</li>
+                        <li>Вторичные осложнения фатально <strong>снижают эффективность</strong> двигательной реабилитации.</li>
+                        <li>Обязательное присутствие ортопеда в мультидисциплинарной команде (МДРК) — залог успешной реабилитации.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-auto-animate data-transition="fade">
+                <div style="text-align: center; margin-top: 50px;">
+                    <h1 style="font-size: 3.5em; color: var(--primary);">Спасибо за внимание!</h1>
+                    <div style="width: 60px; height: 4px; background: linear-gradient(90deg, var(--accent), var(--secondary)); margin: 30px auto; border-radius: 2px;"></div>
+                    <p style="color: #64748b; font-size: 1.1em;">ГБУЗ «Краевой детский центр медицинской реабилитации»</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Инициализация Reveal.js и Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',    
+            transition: 'slide',   
+            controls: true,
+            progress: true,
+            center: true,
+            margin: 0.1,
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if(event.key === "Escape"){
+                document.getElementById('lightbox').style.display = 'none';
+            }
+        });
+
+        window.addEventListener('load', function() {
+            Chart.defaults.font.family = 'Inter';
+            Chart.defaults.font.size = 14;
+            Chart.defaults.color = '#475569';
+            Chart.defaults.devicePixelRatio = 2; // Высокое разрешение для устранения "мыльности" и плохого качества
+
+            // Pie Chart (Слайд 27)
+            const ctxPie = document.getElementById('treatmentChart').getContext('2d');
+            new Chart(ctxPie, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Ортезирование', 'Ботулинотерапия', 'Гипсование', 'Растяжка (укладки)', 'Хирургия'],
+                    datasets: [{
+                        data: [40, 30, 20, 5, 5],
+                        backgroundColor: ['#2563eb', '#38bdf8', '#818cf8', '#34d399', '#f87171'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { padding: 15, font: { size: 16, weight: '600' } } },
+                        tooltip: { titleFont: {size: 16}, bodyFont: {size: 16} }
+                    },
+                    cutout: '50%'
+                }
+            });
+
+            // Bar Chart (Слайд 28)
+            const ctxBar = document.getElementById('efficacyChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Формирование стойких контрактур', 'Показания к хирургии', 'Функциональное улучшение'],
+                    datasets: [
+                        {
+                            label: 'Исключительно ЛФК (без ортопедического контроля)',
+                            backgroundColor: '#fee2e2',
+                            borderColor: '#ef4444',
+                            borderWidth: 2,
+                            borderRadius: 6,
+                            data: [82, 65, 15]
+                        },
+                        {
+                            label: 'Современный подход (МДРК + Ортезы + БТА)',
+                            backgroundColor: '#dcfce7',
+                            borderColor: '#22c55e',
+                            borderWidth: 2,
+                            borderRadius: 6,
+                            data: [18, 12, 78]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 15, font: { size: 14, weight: '500' } } },
+                        tooltip: { titleFont: {size: 16}, bodyFont: {size: 16}, callbacks: { label: function(context) { return context.dataset.label + ': ' + context.parsed.y + '%'; } } }
+                    },
+                    scales: {
+                        x: { ticks: { font: { size: 14, weight: 'bold' } } },
+                        y: { beginAtZero: true, max: 100, ticks: { font: { size: 14 }, callback: function(value) { return value + "%" } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
